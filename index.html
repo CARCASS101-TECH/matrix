@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texto Aleatório</title>
+  <style>
+    body {
+      background: #000;
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .letra {
+      position: absolute;
+      color: #090;
+      text-align: center;
+    }
+  </style>
+</head>
+<body onload="init()">
+  <script>
+    let largura, altura;
+    let c = 0;
+    let texto = "0123456789"; // Texto padrão. Para testar com outro texto, altere aqui.
+    let l = texto.split("");
+
+    function aleatorio(menor, maior) {
+      let numPossibilidades = maior - menor;
+      let aleat = Math.random() * numPossibilidades;
+      aleat = Math.floor(aleat);
+      return parseInt(menor) + aleat;
+    }
+
+    function init() {
+      largura = document.body.scrollWidth;
+      altura = document.body.scrollHeight;
+      setInterval(cria, 100);
+    }
+
+    function cria() {
+      if (altura === 0) altura = 300;
+      if (largura === 0) largura = 300;
+
+      let tfont = aleatorio(10, 30);
+      let left = aleatorio(0, largura - tfont);
+
+      for (let contp = 0; contp < l.length; contp++) {
+        c++;
+        let top = -contp * tfont;
+        let n = "c" + c + contp;
+        let divTag = document.createElement("div");
+
+        if (contp === 0) divTag.style.color = "#FFF";
+        divTag.style.fontSize = tfont + "px";
+        divTag.style.top = top + "px";
+        divTag.style.left = left + "px";
+        divTag.className = "letra";
+        divTag.id = n;
+
+        document.body.appendChild(divTag);
+
+        cai(n, top, contp, tfont);
+      }
+    }
+
+    function cai(nome, top, cx, tfont) {
+      let ct = top;
+
+      let tempo = window.setInterval(function () {
+        document.getElementById(nome).innerHTML = l[cx];
+        cx++;
+        if (cx === l.length) {
+          cx = 0;
+        }
+
+        document.getElementById(nome).style.top = ct + "px";
+        ct = ct + tfont;
+
+        if (ct > altura - tfont) {
+          clearInterval(tempo);
+          document.body.removeChild(document.getElementById(nome));
+        }
+
+      }, 100);
+    }
+  </script>
+</body>
+</html>
